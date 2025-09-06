@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantel Docente - Colegio Rene Barrientos Ortuño</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --azul: #0056b3;
+            --dorado: #D4AF37;
+            --amarillo: #FFD700;
+            --gris: #808080;
+            --gris-claro: #f5f5f5;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--azul), #003366);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: slideDown 0.6s ease-out 0.3s forwards;
+        }
+        
+        @keyframes slideDown {
+            from { 
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--dorado);
+            transition: all 0.3s ease;
+        }
+        
+        h1:hover:after {
+            width: 100px;
+            background-color: var(--amarillo);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .docentes-section {
+            padding: 40px 0;
+        }
+        
+        .intro-docentes {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-left: 5px solid var(--azul);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.6s ease-out 0.6s forwards;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .intro-docentes p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+        
+        .intro-docentes p:hover {
+            color: var(--azul);
+        }
+        
+        .docentes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .docente-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Animación secuencial para las tarjetas de docentes */
+        .docente-card:nth-child(1) { animation-delay: 0.8s; }
+        .docente-card:nth-child(2) { animation-delay: 1.0s; }
+        .docente-card:nth-child(3) { animation-delay: 1.2s; }
+        
+        .docente-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .docente-imagen {
+            height: 200px;
+            background-color: var(--gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gris);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .docente-card:hover .docente-imagen {
+            background-color: var(--azul);
+            color: white;
+        }
+        
+        .docente-imagen i {
+            font-size: 50px;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .docente-card:hover .docente-imagen i {
+            transform: scale(1.2);
+            color: var(--amarillo);
+        }
+        
+        .docente-imagen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .docente-card:hover .docente-imagen::after {
+            opacity: 1;
+        }
+        
+        .docente-info {
+            padding: 20px;
+            border-top: 4px solid var(--dorado);
+            transition: all 0.3s ease;
+        }
+        
+        .docente-card:hover .docente-info {
+            border-top-color: var(--amarillo);
+            background-color: rgba(0,86,179,0.03);
+        }
+        
+        .docente-info h3 {
+            margin-top: 0;
+            color: var(--azul);
+            transition: color 0.3s ease;
+        }
+        
+        .docente-card:hover .docente-info h3 {
+            color: var(--azul);
+        }
+        
+        .docente-info p {
+            margin-bottom: 0;
+            color: var(--gris);
+            transition: color 0.3s ease;
+        }
+        
+        .docente-card:hover .docente-info p {
+            color: #555;
+        }
+        
+        .nomina-docentes {
+            background-color: var(--azul);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 40px 0;
+            transform: scale(0.98);
+            opacity: 0;
+            animation: fadeInScale 0.6s ease-out 1.0s forwards;
+        }
+        
+        @keyframes fadeInScale {
+            from { 
+                transform: scale(0.98);
+                opacity: 0;
+            }
+            to { 
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .nomina-docentes h2 {
+            color: var(--amarillo);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .nomina-docentes h2:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--dorado);
+            transition: all 0.3s ease;
+        }
+        
+        .nomina-docentes:hover h2:after {
+            width: 100px;
+            background-color: var(--amarillo);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        th {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--amarillo);
+        }
+        
+        tr {
+            transition: all 0.3s ease;
+        }
+        
+        tr:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        tr:hover td {
+            color: white;
+        }
+        
+        .btn-volver {
+            display: inline-block;
+            background-color: var(--azul);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            border: 2px solid var(--azul);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-volver::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-volver:hover {
+            background-color: transparent;
+            color: var(--azul);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+        
+        .btn-volver:hover::before {
+            left: 100%;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .docentes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            /* Ajustes de animación para móviles */
+            .docente-card {
+                animation-delay: 0.7s !important;
+            }
+            .docente-card:nth-child(2) { animation-delay: 0.8s !important; }
+            .docente-card:nth-child(3) { animation-delay: 0.9s !important; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Plantel Docente</h1>
+            <p>Profesionales comprometidos con la excelencia educativa</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="docentes-section">
+            <div class="intro-docentes">
+                <h2>Nuestro Equipo Docente</h2>
+                <p>Contamos con un plantel docente altamente calificado, comprometido con la enseñanza y la formación de valores. Nuestros profesores no solo imparten conocimientos, sino que también guían y apoyan a los estudiantes para que descubran su potencial, cultivando una comunidad educativa basada en la confianza, el diálogo y la excelencia.</p>
+                
+                <p>El Colegio Rene Barrientos Ortuño selecciona cuidadosamente a cada miembro de nuestro equipo docente, asegurando que posean no solo las credenciales académicas necesarias, sino también la vocación pedagógica y el compromiso humano que caracteriza nuestra institución.</p>
+                
+                <p>Nuestros docentes participan regularmente en programas de capacitación y actualización profesional, manteniéndose al día con las últimas metodologías educativas y enfoques pedagógicos que benefician el aprendizaje de nuestros estudiantes.</p>
+            </div>
+            
+            <div class="docentes-grid">
+                <div class="docente-card">
+                    <div class="docente-imagen">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="docente-info">
+                        <h3>Prof. Jorge Mareño</h3>
+                        <p>Primero A - Lenguaje y Comunicación</p>
+                    </div>
+                </div>
+                
+                <div class="docente-card">
+                    <div class="docente-imagen">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="docente-info">
+                        <h3>Prof. Ana Maria Leyton</h3>
+                        <p>Primero A - Matemáticas</p>
+                    </div>
+                </div>
+                
+                <div class="docente-card">
+                    <div class="docente-imagen">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="docente-info">
+                        <h3>Prof. Geraldine Lederma</h3>
+                        <p>Primero B - Ciencias Naturales</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nomina-docentes">
+                <h2>Nómina de Docentes y Asesorías de Grados</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Grado</th>
+                            <th>Docentes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PRIMERO A</td>
+                            <td>- Prof. Jorge Mareño<br>- Prof. Ana Maria Leyton</td>
+                        </tr>
+                        <tr>
+                            <td>PRIMERO B</td>
+                            <td>- Prof. Geraldine Lederma<br>- Prof. Luis Quiroz</td>
+                        </tr>
+                        <tr>
+                            <td>SEGUNDO A</td>
+                            <td>- Prof. Iby Sainz<br>- Prof. Jenny Camacho</td>
+                        </tr>
+                        <tr>
+                            <td>SEGUNDO B</td>
+                            <td>- Prof. Arnold Choque<br>- Prof. Cinthia Condori</td>
+                        </tr>
+                        <tr>
+                            <td>TERCERO A</td>
+                            <td>- Prof. Magaly Claros</td>
+                        </tr>
+                        <tr>
+                            <td>TERCERO B</td>
+                            <td>- Prof. Janny Heredia<br>- Prof. Jose Tejerina</td>
+                        </tr>
+                        <tr>
+                            <td>TERCERO C</td>
+                            <td>- Prof. Rosana Montechos<br>- Prof. Dayal Pucumani</td>
+                        </tr>
+                        <tr>
+                            <td>CUARTO A</td>
+                            <td>- Prof. Fabiola Olivera<br>- Prof. Mario Ortega</td>
+                        </tr>
+                        <tr>
+                            <td>CUARTO B</td>
+                            <td>- Prof. Eugenio Parra<br>- Prof. Rosalia Ramírez</td>
+                        </tr>
+                        <tr>
+                            <td>CUARTO C</td>
+                            <td>- Prof. Ullan Soto<br>- Prof. Elvis Salvaterra</td>
+                        </tr>
+                        <tr>
+                            <td>QUINTO A</td>
+                            <td>- Prof. Tania Quispe<br>- Prof. Freddy Aguilar</td>
+                        </tr>
+                        <tr>
+                            <td>QUINTO B</td>
+                            <td>- Prof. Luis Buscamante<br>- Prof. Enela Usatari</td>
+                        </tr>
+                        <tr>
+                            <td>QUINTO C</td>
+                            <td>- Prof. Cristina Tardo<br>- Prof. Ramón Escalier</td>
+                        </tr>
+                        <tr>
+                            <td>SEXTO A</td>
+                            <td>- Prof. Vladimir Alcocer<br>- Prof. Martha Zubieta</td>
+                        </tr>
+                        <tr>
+                            <td>SEXTO B</td>
+                            <td>- Prof. Mirian Trujillo<br>- Prof. Oscar Cruz</td>
+                        </tr>
+                        <tr>
+                            <td>SEXTO C</td>
+                            <td>- Prof. Victor Tapia</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.php" class="btn-volver">
+                    <i class="fas fa-arrow-left"></i> Volver al Inicio
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Colegio Rene Barrientos Ortuño © 2023 - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
